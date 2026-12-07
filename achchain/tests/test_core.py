@@ -27,7 +27,7 @@ CASES = [
     ('unlock_one', lambda: (_a().define('first', [('kill', 1)], []), _a().track('kill', 1))[1] == ['first']),
     ('unlocked_list', lambda: (_a().define('first', [('kill', 1)], []), _a().track('kill', 1), _a().unlocked())[2] == ['first']),
     ('dependent_waits', lambda: (_a().define('a', [('kill', 1)], []), _a().define('b', [('kill', 2)], ['a']), _a().track('kill', 2), 'b' in _a().unlocked())[3] is False),
-    ('dependent_progress_zero', lambda: (_a().define('a', [('kill', 5)], []), _a().define('b', [('kill', 2)], ['a']), _a().track('kill', 2), _a().progress('b'))[4] == 0),
+    ('dependent_progress_zero', lambda: (_a().define('a', [('kill', 5)], []), _a().define('b', [('kill', 2)], ['a']), _a().track('kill', 2), _a().progress('b'))[3] == 0),
     ('dependent_backfill', lambda: (_a().define('a', [('kill', 1)], []), _a().define('b', [('kill', 2)], ['a']), _a().track('kill', 2), _a().track('kill', 1), 'b' in _a().unlocked())[4] is True),
     ('visible_hides_locked', lambda: (_a().define('a', [('kill', 9)], []), _a().define('b', [('win', 1)], ['a']), _a().define('c', [('win', 1)], []), _a().visible())[3] == ['c']),
     ('max_accumulate', lambda: (_a().define('five', [('kill', 5)], []), _a().track('kill', 5), _a().track('kill', 1), _a().progress('five'))[3] == 1),
